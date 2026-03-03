@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<VBox spacing="10" styleClass="section-card"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.mntools.mqttsuite.broker.controller.BrokerControlController">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <Label text="Broker Control" styleClass="section-heading"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Region fx:id="statusIndicator" styleClass="status-indicator, status-off"
+                minWidth="12" minHeight="12" maxWidth="12" maxHeight="12"/>
+        <Label fx:id="statusLabel" text="STOPPED" styleClass="text-secondary"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button fx:id="startStopButton" text="Start Broker" onAction="#handleStartStop"
+                styleClass="button-primary"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Port:"/>
+        <TextField fx:id="portField" text="1883" prefWidth="80"/>
+    </HBox>
+
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <Label fx:id="clientsLabel" text="Clients: 0" styleClass="text-secondary"/>
+        <Label fx:id="uptimeLabel" text="Uptime: 00:00:00" styleClass="text-secondary"/>
+    </HBox>
+</VBox>

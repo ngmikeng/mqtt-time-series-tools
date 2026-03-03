@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="8" VBox.vgrow="ALWAYS"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.mntools.mqttsuite.broker.controller.TopicManagerController">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label text="Topics" styleClass="section-heading"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button fx:id="addTopicButton" text="+ Add" onAction="#handleAddTopic"/>
+        <Button fx:id="removeTopicButton" text="- Remove" onAction="#handleRemoveTopic"
+                styleClass="button-danger"/>
+    </HBox>
+
+    <ListView fx:id="topicListView" VBox.vgrow="ALWAYS"/>
+</VBox>

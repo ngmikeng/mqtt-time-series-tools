@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.mntools.mqttsuite.client.controller.RawMessageLogController"
+      spacing="8">
+
+    <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label text="Received Messages" styleClass="section-heading"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Clear" styleClass="button-danger" onAction="#handleClear"/>
+    </HBox>
+
+    <TableView fx:id="messageTable" VBox.vgrow="ALWAYS" prefHeight="180">
+        <columns>
+            <TableColumn fx:id="timeColumn" text="Time" prefWidth="90"/>
+            <TableColumn fx:id="topicColumn" text="Topic" prefWidth="150"/>
+            <TableColumn fx:id="payloadColumn" text="Payload" prefWidth="400"/>
+        </columns>
+    </TableView>
+
+    <TextArea fx:id="payloadDetail" editable="false" prefHeight="80" promptText="Select a message to view full payload"
+              style="-fx-font-family: 'Consolas', monospace;"/>
+</VBox>

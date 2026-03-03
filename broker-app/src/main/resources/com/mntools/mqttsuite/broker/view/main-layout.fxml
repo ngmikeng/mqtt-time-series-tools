@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.mntools.mqttsuite.broker.controller.MainLayoutController"
+            prefWidth="1100" prefHeight="750">
+
+    <!-- Top Toolbar -->
+    <top>
+        <ToolBar fx:id="toolbar">
+            <Label text="MQTT Broker / Data Producer" styleClass="section-heading"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label fx:id="versionLabel" text="v1.0.0" styleClass="text-secondary"/>
+        </ToolBar>
+    </top>
+
+    <!-- Center: SplitPane with left sidebar and right content -->
+    <center>
+        <SplitPane fx:id="mainSplitPane" dividerPositions="0.3">
+            <!-- Left sidebar -->
+            <VBox spacing="0" minWidth="280">
+                <fx:include source="broker-control.fxml"/>
+                <Separator/>
+                <fx:include source="topic-manager.fxml"/>
+            </VBox>
+
+            <!-- Right content: TabPane -->
+            <TabPane fx:id="contentTabPane" tabClosingPolicy="UNAVAILABLE">
+                <Tab text="Data Source">
+                    <StackPane fx:id="dataSourcePane">
+                        <!-- Content swapped dynamically between simulator-config and csv-config -->
+                        <Label text="Select a topic to configure its data source" styleClass="text-secondary"/>
+                    </StackPane>
+                </Tab>
+                <Tab text="Activity Log">
+                    <fx:include source="activity-log.fxml"/>
+                </Tab>
+            </TabPane>
+        </SplitPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.mntools.mqttsuite.client.controller.SubscriptionManagerController"
+      spacing="8" styleClass="section-card">
+
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <Label text="Subscriptions" styleClass="section-heading"/>
+
+    <ListView fx:id="subscriptionList" VBox.vgrow="ALWAYS" prefHeight="200"/>
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="topicField" HBox.hgrow="ALWAYS" promptText="topic/filter"/>
+        <Button fx:id="subscribeButton" text="Subscribe" styleClass="button-primary"
+                onAction="#handleSubscribe"/>
+    </HBox>
+
+    <Button fx:id="unsubscribeButton" text="Unsubscribe" styleClass="button-danger"
+            onAction="#handleUnsubscribe" maxWidth="Infinity"/>
+</VBox>

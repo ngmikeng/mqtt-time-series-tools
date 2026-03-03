@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.mntools.mqttsuite.client.controller.ClientMainController"
+            prefWidth="1000" prefHeight="750">
+
+    <!-- Top: Connection Panel -->
+    <top>
+        <fx:include source="connection-panel.fxml" fx:id="connectionPanel"/>
+    </top>
+
+    <!-- Center: Main content -->
+    <center>
+        <SplitPane orientation="VERTICAL" dividerPositions="0.75">
+            <!-- Top: Subscriptions + Charts -->
+            <SplitPane orientation="HORIZONTAL" dividerPositions="0.25">
+                <!-- Left: Subscription Manager -->
+                <fx:include source="subscription-manager.fxml" fx:id="subscriptionManager"/>
+
+                <!-- Right: Chart Dashboard -->
+                <fx:include source="chart-dashboard.fxml" fx:id="chartDashboard"/>
+            </SplitPane>
+
+            <!-- Bottom: Raw Message Log (collapsible) -->
+            <TitledPane text="Raw Message Log" animated="false">
+                <fx:include source="raw-message-log.fxml" fx:id="rawMessageLog"/>
+            </TitledPane>
+        </SplitPane>
+    </center>
+</BorderPane>

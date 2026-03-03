@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" styleClass="section-card"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.mntools.mqttsuite.broker.controller.SimulatorConfigController">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <Label text="Simulator Configuration" styleClass="section-heading"/>
+
+    <!-- Fields table -->
+    <TableView fx:id="fieldsTable" VBox.vgrow="ALWAYS" prefHeight="200">
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Name" prefWidth="120"/>
+            <TableColumn fx:id="typeColumn" text="Type" prefWidth="80"/>
+            <TableColumn fx:id="strategyColumn" text="Strategy" prefWidth="120"/>
+            <TableColumn fx:id="paramsColumn" text="Parameters" prefWidth="180"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="8">
+        <Button fx:id="addFieldButton" text="Add Field" onAction="#handleAddField"/>
+        <Button fx:id="editFieldButton" text="Edit Field" onAction="#handleEditField"/>
+        <Button fx:id="removeFieldButton" text="Remove Field" onAction="#handleRemoveField"
+                styleClass="button-danger"/>
+    </HBox>
+
+    <Separator/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Publish Interval (ms):"/>
+        <Spinner fx:id="intervalSpinner" prefWidth="120"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Payload Format:"/>
+        <ChoiceBox fx:id="formatChoiceBox" prefWidth="150"/>
+    </HBox>
+
+    <CheckBox fx:id="injectTimestampCheck" text="Inject ISO-8601 timestamp" selected="true"/>
+
+    <Separator/>
+
+    <HBox spacing="8">
+        <Button text="💾 Save Profile" onAction="#handleSaveProfile"/>
+        <Button text="📂 Load Profile" onAction="#handleLoadProfile"/>
+    </HBox>
+</VBox>

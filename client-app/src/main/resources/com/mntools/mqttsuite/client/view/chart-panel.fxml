@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:id="rootPane"
+      fx:controller="com.mntools.mqttsuite.client.controller.ChartPanelController"
+      styleClass="chart-panel-card" spacing="8">
+
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <!-- Header row -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label fx:id="topicLabel" text="Topic: (none)" styleClass="section-heading"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Window:" styleClass="text-secondary"/>
+        <Spinner fx:id="windowSpinner" prefWidth="100"/>
+        <Button fx:id="pauseButton" text="Pause" onAction="#handlePause"/>
+        <Button fx:id="exportButton" text="Export" onAction="#handleExport"/>
+    </HBox>
+
+    <!-- Chart -->
+    <LineChart fx:id="chart" VBox.vgrow="ALWAYS" prefHeight="300"
+               animated="false" createSymbols="false" legendVisible="false">
+        <xAxis>
+            <NumberAxis fx:id="xAxis" label="Time (s)" autoRanging="false"
+                        lowerBound="0" upperBound="100" tickUnit="10"/>
+        </xAxis>
+        <yAxis>
+            <NumberAxis fx:id="yAxis" label="Value" autoRanging="true"
+                        forceZeroInRange="false"/>
+        </yAxis>
+    </LineChart>
+
+    <!-- Custom Legend -->
+    <FlowPane fx:id="legendPane" hgap="8" vgap="4">
+        <!-- Legend entries added dynamically -->
+    </FlowPane>
+</VBox>

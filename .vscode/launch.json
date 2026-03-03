@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Launch BrokerApp",
+      "request": "launch",
+      "mainClass": "com.mntools.mqttsuite.broker.BrokerLauncher",
+      "projectName": "broker-app"
+    },
+    {
+      "type": "java",
+      "name": "Launch ClientApp",
+      "request": "launch",
+      "mainClass": "com.mntools.mqttsuite.client.ClientLauncher",
+      "projectName": "client-app"
+    }
+  ]
+}

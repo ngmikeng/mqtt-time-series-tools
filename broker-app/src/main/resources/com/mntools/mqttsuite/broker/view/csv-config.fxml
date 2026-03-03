@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" styleClass="section-card"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.mntools.mqttsuite.broker.controller.CsvConfigController">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <Label text="CSV Data Source" styleClass="section-heading"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="CSV File:"/>
+        <Label fx:id="csvFileLabel" text="No file configured" styleClass="text-secondary"/>
+    </HBox>
+
+    <Button text="Configure CSV Source ▸ Open Wizard" onAction="#handleOpenWizard"
+            styleClass="button-primary"/>
+
+    <Separator/>
+
+    <VBox fx:id="configSummaryBox" spacing="4" visible="false" managed="false">
+        <Label text="Current Configuration:" styleClass="section-heading" style="-fx-font-size: 13px;"/>
+        <Label fx:id="summaryFileLabel" styleClass="text-secondary"/>
+        <Label fx:id="summaryTimestampLabel" styleClass="text-secondary"/>
+        <Label fx:id="summaryColumnsLabel" styleClass="text-secondary"/>
+        <Label fx:id="summaryModeLabel" styleClass="text-secondary"/>
+    </VBox>
+</VBox>

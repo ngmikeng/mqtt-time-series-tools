@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="8" VBox.vgrow="ALWAYS"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.mntools.mqttsuite.broker.controller.ActivityLogController">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label text="Activity Log" styleClass="section-heading"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="filterField" promptText="Filter..." prefWidth="200"/>
+        <Button fx:id="clearButton" text="Clear" onAction="#handleClear"/>
+        <ToggleButton fx:id="pauseScrollButton" text="⏸ Auto-scroll"/>
+    </HBox>
+
+    <ListView fx:id="logListView" VBox.vgrow="ALWAYS" styleClass="activity-log-cell"/>
+</VBox>
